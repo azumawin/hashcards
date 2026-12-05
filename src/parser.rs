@@ -100,7 +100,7 @@ pub fn parse_deck(directory: &PathBuf) -> Fallible<Vec<Card>> {
     for entry in WalkDir::new(directory) {
         let entry = entry?;
         let path = entry.path();
-        if path.is_file() && path.extension().is_some_and(|ext| ext == "md") {
+        if path.is_file() && path.extension().is_some_and(|ext| ext == "cards") {
             let text = read_to_string(path)?;
 
             // Extract frontmatter and get custom deck name if specified
